@@ -126,7 +126,7 @@ Nếu cả Playwright cũng bị chặn: dừng, báo lại, xuất `ratings_tem
 
 ## Tính năng
 - 3 mode pool: "National", "Clubs", "Mixed". Hiện số đội trong pool.
-- Luôn có đúng 2 người chơi. Tên tuỳ chọn, mặc định "Player 1" và "Player 2". (Đã bỏ nút swap theo yêu cầu, 2026-11-19.)
+- Luôn có đúng 2 người chơi, luôn gọi là "Player 1" và "Player 2". Không có ô nhập tên (đã bỏ theo yêu cầu, 2026-12-01). (Đã bỏ nút swap theo yêu cầu, 2026-11-19.)
 - Toggle "Allow mirror match" (mặc định tắt): bật thì hai người có thể bốc trùng đội.
 - Khoá đội của từng bên. Redraw chỉ bốc lại bên chưa khoá (vd giữ Brazil cho Player 1, bốc lại đối thủ). Khoá cả hai bên thì nút Redraw bị vô hiệu. Đổi mode thì xoá khoá.
 - Khi một bên bị khoá, chế độ cân bằng tính theo đội đã khoá.
@@ -135,7 +135,7 @@ Nếu cả Playwright cũng bị chặn: dừng, báo lại, xuất `ratings_tem
 - Lịch sử 20 lượt gần nhất (giờ, mode, chế độ cân bằng, "Team A vs Team B"). Có nút xoá.
 - Không có nút Copy / Share kết quả (đã bỏ theo yêu cầu, 2026-11-19, để màn kết quả gọn).
 - RNG: `crypto.getRandomValues` + Fisher-Yates.
-- Persist localStorage (bọc try/catch, lỗi thì chạy bằng state trong bộ nhớ): mode, tên 2 người, toggle, chế độ cân bằng, lịch sử.
+- Persist localStorage (bọc try/catch, lỗi thì chạy bằng state trong bộ nhớ): mode, toggle, chế độ cân bằng, lịch sử.
 
 ## Màn bốc 3D: Holographic Stadium + VS Clash + 3D Team Cards
 Mục tiêu: lần đầu xem phải thấy "wow", nhưng chạy mượt trên mobile tầm trung. Khi phải đánh đổi giữa hai thứ này thì độ mượt thắng. Một hiệu ứng làm tụt khung hình là hiệu ứng hỏng.
@@ -153,7 +153,7 @@ Mục tiêu: lần đầu xem phải thấy "wow", nhưng chạy mượt trên m
 - Camera: đưa vào chậm (dolly) lúc boot, sau đó lơ lửng nhẹ (idle sway). Không có cú cắt cảnh đột ngột.
 
 ### 2. 3D Team Cards (lật bài cho từng bên)
-- Card là mesh chữ nhật bo góc có độ dày mỏng. Mặt trước vẽ bằng CanvasTexture 512x768, dựng sẵn trước khi animation chạy: logo/cờ, tên đội, sao, OVR (có nhãn "est." nếu là `elo-mapped`), ATT/MID/DEF, tên người chơi. Mặt sau là hoa văn hologram dùng chung cho mọi card.
+- Card là mesh chữ nhật bo góc có độ dày mỏng. Mặt trước vẽ bằng CanvasTexture 512x768, dựng sẵn trước khi animation chạy: logo/cờ, tên đội, sao, OVR (có nhãn "est." nếu là `elo-mapped`), ATT/MID/DEF, nhãn người chơi (Player 1 / Player 2). Mặt sau là hoa văn hologram dùng chung cho mọi card.
 - Shader foil holographic: dải màu ánh cầu vồng đổi theo góc nhìn và độ nghiêng của card. Cường độ foil tăng theo tier: 5★ ánh vàng mạnh kèm vệt sáng quét ngang (shine sweep), tier thấp chỉ có ánh nhẹ.
 - Chuỗi xuất hiện cho mỗi bên (Player 1 trước, Player 2 sau), mỗi bên <= 2s:
   1. Beam trên đế sáng lên, card hiện dần từ dưới lên (scan-in dissolve) trong lúc đang úp mặt sau.
@@ -195,7 +195,7 @@ Mục tiêu: lần đầu xem phải thấy "wow", nhưng chạy mượt trên m
 
 ## UI/UX
 - Mobile-first, viewport 360 đến 430px. Tôn trọng safe-area inset. Nút "Draw teams" sticky ở đáy, trong vùng ngón cái.
-- Luồng 3 màn: Setup (mode, tên 2 người, chế độ cân bằng, mirror toggle) -> Draw (3D full screen) -> Results (2 card, chênh lệch OVR, khoá từng bên, redraw, history). Setup có link nhỏ "Install app" dưới nút Draw teams, luôn hiện khi app chưa được cài: có prompt cài của trình duyệt thì mở prompt, không thì mở hướng dẫn theo nền tảng (iOS / Android / desktop).
+- Luồng 3 màn: Setup (mode, chế độ cân bằng, mirror toggle) -> Draw (3D full screen) -> Results (2 card, chênh lệch OVR, khoá từng bên, redraw, history). Setup có link nhỏ "Install app" dưới nút Draw teams, luôn hiện khi app chưa được cài: có prompt cài của trình duyệt thì mở prompt, không thì mở hướng dẫn theo nền tảng (iOS / Android / desktop).
 - Visual: dark theme nền xanh đêm (#07130f), panel #0d2119, chữ #f3fff8, chữ phụ #a8b9b0, accent neon #78ff9a, #c8ff53 và cyan hologram #5cf2ff, gradient accent cho nút chính. UI 2D dùng chung ngôn ngữ hologram với cảnh 3D (viền phát sáng mảnh, scanline rất nhẹ trên panel). Cảm giác sân bóng đêm và màn hình broadcast thể thao: vạch sân mờ trên nền, số dạng condensed và tabular-nums, card đội lấy cảm hứng từ thẻ game bóng đá.
 - Font: system stack, hoặc inline một webfont <= 60KB (subset Latin + Latin Extended).
 - Accessibility: control là button/input thật. aria-label tiếng Anh. Toggle dùng `role="switch"` + `aria-checked`. Tabs dùng `role="tab"` + `aria-selected`. Focus visible. Contrast đạt AA.

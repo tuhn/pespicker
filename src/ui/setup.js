@@ -1,4 +1,4 @@
-// Setup screen: pool mode, player names, balance (+ mirror switch), sticky "Draw teams" + install link.
+// Setup screen: pool mode, balance (+ mirror switch), sticky "Draw teams" + install link.
 import { h, ICONS } from './dom.js';
 import { S } from './strings.js';
 import { POOL_MODES } from '../draw/pool.js';
@@ -6,7 +6,7 @@ import { GAP_OPTIONS } from '../draw/draw.js';
 
 /**
  * ctx: { state, poolStats: { [mode]: { total, rated } }, scaleSummary, showInstall,
- *        actions: { setMode, setName, setBalance, setMirror, draw, openHistory, openStarScale, install } }
+ *        actions: { setMode, setBalance, setMirror, draw, openHistory, openStarScale, install } }
  */
 export function renderSetup(ctx) {
   const { state, poolStats, actions } = ctx;
@@ -19,15 +19,6 @@ export function renderSetup(ctx) {
       onclick: () => actions.setMode(m),
       onkeydown: (e) => arrowNav(e, POOL_MODES, m, actions.setMode),
     }, S.modes[m], h('small', { class: 'num' }, S.teamsCount(poolStats[m].total)))));
-
-  const names = h('div', { class: 'names' }, [0, 1].map((i) => h('label', { class: 'field' },
-    h('span', { class: `side p${i + 1}` }, `P${i + 1}`),
-    h('input', {
-      type: 'text', value: state.players[i], placeholder: S.defaultNames[i], maxlength: '24',
-      autocomplete: 'off', autocapitalize: 'words', enterkeyhint: 'done', spellcheck: false,
-      'aria-label': S.playerLabel(i),
-      oninput: (e) => actions.setName(i, e.target.value),
-    }))));
 
   const bModes = ['free', 'same-tier', 'gap'];
   const balance = h('div', { class: 'seg', role: 'radiogroup', 'aria-label': S.balance },
@@ -65,7 +56,6 @@ export function renderSetup(ctx) {
     h('section', { class: 'panel', 'aria-labelledby': 'pool-t' },
       h('h2', { class: 'panel-title', id: 'pool-t' }, S.pool, h('span', { class: 'num' }, S.ratedCount(stats.rated, stats.total))),
       tabs),
-    h('section', { class: 'panel', 'aria-labelledby': 'players-t' }, h('h2', { class: 'panel-title', id: 'players-t' }, S.players), names),
     h('section', { class: 'panel', 'aria-labelledby': 'balance-t' },
       h('div', { class: 'panel-title' },
         h('h2', { id: 'balance-t', class: 'panel-title-text' }, S.balance),

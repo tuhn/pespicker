@@ -8,9 +8,7 @@ export const S = {
   teamsCount: (n) => `${n} teams`,
   ratedCount: (rated, total) => (rated === total ? `${total} teams, all rated` : `${total} teams · ${rated} rated`),
 
-  players: 'Players',
   defaultNames: ['Player 1', 'Player 2'],
-  playerLabel: (i) => `Player ${i + 1} name`,
 
   balance: 'Balance',
   balanceModes: { free: 'Free', 'same-tier': 'Same tier', gap: 'Max gap' },

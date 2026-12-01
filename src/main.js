@@ -13,7 +13,6 @@ import { resolveRatings } from './draw/stars.js';
 import { buildPool, POOL_MODES } from './draw/pool.js';
 import { drawMatch } from './draw/draw.js';
 import { createCryptoRng, createSeededRng } from './draw/rng.js';
-import { playerName } from './draw/format.js';
 import * as St from './state.js';
 import { h, clear } from './ui/dom.js';
 import { S } from './ui/strings.js';
@@ -45,7 +44,8 @@ let sceneFailed = false;
 let zoomed = -1;
 
 const root = document.getElementById('app');
-const names = () => [0, 1].map((i) => playerName(state.players, i, S.defaultNames));
+// No name input: the sides are always "Player 1" / "Player 2".
+const names = () => S.defaultNames.slice();
 const use3D = () => !!scene && !sceneFailed && !scene.lost && !prefersReducedMotion() && !params.has('no3d');
 
 function update(next, { render = true } = {}) {
@@ -57,7 +57,6 @@ function update(next, { render = true } = {}) {
 // ---------- actions ----------
 const actions = {
   setMode: (m) => update(St.setMode(state, m)),
-  setName: (i, v) => update(St.setPlayerName(state, i, v), { render: false }),
   setBalance: (b) => update(St.setBalance(state, b)),
   setMirror: (on) => update(St.setAllowMirror(state, on)),
   draw: () => runDraw(),

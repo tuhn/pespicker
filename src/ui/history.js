@@ -18,8 +18,7 @@ export function openHistory(ctx) {
   const body = ctx.history.length
     ? h('ol', { class: 'hist' }, ctx.history.map((e) => h('li', null,
       h('div', { class: 'h-meta' }, h('span', { class: 'num' }, fmtTime(e.at)), h('span', null, S.modes[e.mode] || e.mode), h('span', null, S.balanceLabel(e.balance || { mode: 'free' }))),
-      h('div', { class: 'h-match' }, ctx.teamName(e.teams[0]), h('em', null, ' vs '), ctx.teamName(e.teams[1])),
-      h('div', { class: 'h-meta' }, `${e.players?.[0] || S.defaultNames[0]} · ${e.players?.[1] || S.defaultNames[1]}`))))
+      h('div', { class: 'h-match' }, ctx.teamName(e.teams[0]), h('em', null, ' vs '), ctx.teamName(e.teams[1])))))
     : h('p', { class: 'empty' }, S.historyEmpty);
 
   const clearBtn = ctx.history.length ? h('button', {

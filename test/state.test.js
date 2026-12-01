@@ -1,10 +1,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  initialState, setMode, toggleLock, applyDraw, clearHistory, setBalance, setPlayerName,
+  initialState, setMode, toggleLock, applyDraw, clearHistory, setBalance,
   serialize, deserialize, createPersistence,
 } from '../src/state.js';
-import { formatStars, playerName } from '../src/draw/format.js';
+import { formatStars } from '../src/draw/format.js';
 
 const drawn = (s, teams) => applyDraw(s, { ok: true, teams, notice: null }, 1000);
 
@@ -48,11 +48,9 @@ test('balance validation', () => {
 });
 
 test('serialize/deserialize round trip, result is not persisted', () => {
-  let s = setPlayerName(drawn(initialState(), ['a', 'b']), 0, 'Nam');
-  s = setMode(s, 'national');
+  let s = setMode(drawn(initialState(), ['a', 'b']), 'national');
   const back = deserialize(serialize(s));
   assert.equal(back.mode, 'national');
-  assert.deepEqual(back.players, ['Nam', '']);
   assert.equal(back.result, null);
   assert.equal(back.history.length, 1);
 });
@@ -71,9 +69,13 @@ test('throwing storage does not break the app', () => {
   assert.deepEqual(none.load(), initialState());
 });
 
-test('player names and star formatting', () => {
-  assert.equal(playerName(['Nam', ''], 0, ['Player 1', 'Player 2']), 'Nam');
-  assert.equal(playerName(['  ', ''], 0, ['Player 1', 'Player 2']), 'Player 1');
+test('old saved player names are ignored', () => {
+  const back = deserialize(JSON.stringify({ mode: 'club', players: ['Nam', 'Minh'] }));
+  assert.equal(back.mode, 'club');
+  assert.equal('players' in back, false);
+});
+
+test('star formatting', () => {
   assert.equal(formatStars(5), '5');
   assert.equal(formatStars(4.5), '4.5');
 });

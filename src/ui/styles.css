@@ -97,13 +97,6 @@ button { cursor: pointer; }
 .chips button[aria-checked='true'] { color: var(--bg); background: var(--grad); border-color: transparent; }
 
 /* ---------- inputs ---------- */
-.names { display: grid; gap: 8px; }
-.field { display: flex; align-items: center; gap: 10px; background: #081a13; border: 1px solid var(--line); border-radius: 10px; padding: 0 12px; min-height: 48px; }
-.field:focus-within { border-color: var(--cyan); }
-.field .side { font-size: 11px; font-weight: 700; color: var(--bg); background: var(--neon); border-radius: 5px; padding: 2px 6px; letter-spacing: 0.05em; }
-.field .side.p2 { background: var(--cyan); }
-.field input { flex: 1; min-width: 0; border: 0; background: transparent; outline: none; font-size: 16px; padding: 12px 0; }
-.field input::placeholder { color: #7f9489; }
 
 /* ---------- switches ---------- */
 .switch-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 10px 0; border: 0; background: none; text-align: left; }

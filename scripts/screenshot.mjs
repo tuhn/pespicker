@@ -37,8 +37,6 @@ for (const [variant, q] of variants) {
     await page.evaluate(() => localStorage.clear());
     await page.reload();
     await page.click(`[role=tab]:has-text("${MODE_LABEL[mode]}")`);
-    await page.fill('input[aria-label="Player 1 name"]', 'Nam');
-    await page.fill('input[aria-label="Player 2 name"]', 'Minh');
     await page.waitForTimeout(400); // let the scene initialise after first paint
     await shot('1-setup');
     await page.click('#draw-btn');

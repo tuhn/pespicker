@@ -8,11 +8,10 @@ const STORAGE_KEY = 'pespicker:v1';
 export function initialState() {
   return {
     mode: 'mixed',
-    players: ['', ''], // '' = use the default label ("Player 1" / "Player 2")
     allowMirror: false,
     balance: { ...DEFAULT_BALANCE },
     result: null, // { teams: [idP1, idP2], locked: [bool, bool], notice } (not persisted)
-    history: [], // newest first: { at, mode, balance, players, teams }
+    history: [], // newest first: { at, mode, balance, teams }
   };
 }
 
@@ -22,12 +21,6 @@ export function initialState() {
 export function setMode(s, mode) {
   if (!POOL_MODES.includes(mode) || mode === s.mode) return s;
   return { ...s, mode, result: s.result ? { ...s.result, locked: [false, false] } : null };
-}
-
-export function setPlayerName(s, side, name) {
-  const players = s.players.slice();
-  players[side] = String(name ?? '').slice(0, 24);
-  return { ...s, players };
 }
 
 export function setBalance(s, balance) {
@@ -49,7 +42,7 @@ export function toggleLock(s, side) {
 export function applyDraw(s, draw, now = Date.now()) {
   if (!draw.ok) return s;
   const locked = s.result ? s.result.locked.slice() : [false, false];
-  const entry = { at: now, mode: s.mode, balance: { ...s.balance }, players: s.players.slice(), teams: draw.teams.slice() };
+  const entry = { at: now, mode: s.mode, balance: { ...s.balance }, teams: draw.teams.slice() };
   return {
     ...s,
     result: { teams: draw.teams.slice(), locked, notice: draw.notice || null },
@@ -61,7 +54,7 @@ export const clearHistory = (s) => ({ ...s, history: [] });
 
 // ---------- persistence ----------
 
-const PERSISTED = ['mode', 'players', 'allowMirror', 'balance', 'history'];
+const PERSISTED = ['mode', 'allowMirror', 'balance', 'history'];
 
 export function serialize(s) {
   return JSON.stringify(Object.fromEntries(PERSISTED.map((k) => [k, s[k]])));
@@ -75,7 +68,6 @@ export function deserialize(json) {
   if (!raw || typeof raw !== 'object') return base;
   let s = base;
   if (POOL_MODES.includes(raw.mode)) s = { ...s, mode: raw.mode };
-  if (Array.isArray(raw.players) && raw.players.length === 2) s = setPlayerName(setPlayerName(s, 0, raw.players[0]), 1, raw.players[1]);
   if (typeof raw.allowMirror === 'boolean') s = setAllowMirror(s, raw.allowMirror);
   if (raw.balance && typeof raw.balance === 'object') s = setBalance(s, raw.balance);
   if (Array.isArray(raw.history)) {

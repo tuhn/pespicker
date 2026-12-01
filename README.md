@@ -260,7 +260,7 @@ Tổng màn Draw (boot + 2 card + clash) mặc định khoảng 5.9s, nằm tron
 - **`fetch:ratings` báo bị chặn:** chạy lại (không thêm `--headless`), bấm qua ô xác minh Cloudflare trong cửa sổ Chrome nếu có. Vẫn không được thì dùng CSV (mục 3).
 - **`fetch:assets` báo HTTP 429:** Wikimedia đang giới hạn tốc độ. Kiểm tra `WIKIMEDIA_CONTACT` là email thật, chạy lại sau vài phút. File đã tải được cache trong `.cache/assets/`.
 
-- **localStorage bị xoá / chế độ ẩn danh:** app vẫn chạy bằng state trong bộ nhớ, chỉ mất tên người chơi, tuỳ chọn và lịch sử. Không cần làm gì.
+- **localStorage bị xoá / chế độ ẩn danh:** app vẫn chạy bằng state trong bộ nhớ, chỉ mất tuỳ chọn (mode, chế độ cân bằng, mirror) và lịch sử. Không cần làm gì.
 - **Logo không hiện:** CLB có `logo: null` trong `teams.json` sẽ hiện badge chữ viết tắt. Chạy lại `npm run fetch:assets`, xem cột lỗi trong `ASSET_SOURCES.md`. Muốn tắt hẳn logo: `SHOW_CLUB_LOGOS = false`.
 - **fps thấp trên điện thoại:** mở app với `?debug=1` (vd `http://192.168.1.23:5173/?debug=1`) để xem HUD: fps, frame time, draw call, triangle, tier, DPR. App tự hạ tier (DPR 2 → 1.5 → 1, giảm số hạt) khi fps < 45 liên tục 1.5s và nhớ tier vào localStorage (`pespicker:tier`). Muốn ép tier: chạy `__scene.setTier('low')` trong console khi có `?debug=1`. Vẫn giật thì mở với `?no3d` để dùng bản 2D.
 - **WebGL không chạy:** app tự chuyển sang bản 2D (CSS), không cần làm gì. Muốn thử bản 2D trên máy có WebGL: thêm `?no3d` vào URL. Mất WebGL giữa chừng (`webglcontextlost`) thì lượt đang chạy nhảy thẳng tới kết quả và các lượt sau dùng 2D cho tới khi context được khôi phục.
